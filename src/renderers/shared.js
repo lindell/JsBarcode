@@ -1,8 +1,12 @@
 import merge from "../help/merge.js";
 
+function getTextHeight(encoding, options){
+	return (options.displayValue && encoding.text.length > 0) ? options.fontSize + options.textMargin : 0;
+}
+
 function getEncodingHeight(encoding, options){
 	return options.height +
-		((options.displayValue && encoding.text.length > 0) ? options.fontSize + options.textMargin : 0) +
+		getTextHeight(encoding, options) +
 		options.marginTop +
 		options.marginBottom;
 }
@@ -91,4 +95,4 @@ function messureText(string, options, context){
 	return size;
 }
 
-export {getMaximumHeightOfEncodings, getEncodingHeight, getBarcodePadding, calculateEncodingAttributes, getTotalWidthOfEncodings};
+export {getMaximumHeightOfEncodings, getEncodingHeight, getTextHeight, getBarcodePadding, calculateEncodingAttributes, getTotalWidthOfEncodings};
