@@ -1,5 +1,5 @@
 import merge from "../help/merge.js";
-import {calculateEncodingAttributes, getTotalWidthOfEncodings, getMaximumHeightOfEncodings} from "./shared.js";
+import {calculateEncodingAttributes, getTotalWidthOfEncodings, getMaximumHeightOfEncodings, getTextHeight} from "./shared.js";
 
 class CanvasRenderer{
 	constructor(canvas, encodings, options){
@@ -60,7 +60,7 @@ class CanvasRenderer{
 		// Creates the barcode out of the encoded binary
 		var yFrom;
 		if(options.textPosition == "top"){
-			yFrom = options.marginTop + options.fontSize + options.textMargin;
+			yFrom = options.marginTop + getTextHeight(encoding, options);
 		}
 		else{
 			yFrom = options.marginTop;

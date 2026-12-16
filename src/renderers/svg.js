@@ -1,5 +1,5 @@
 import merge from "../help/merge.js";
-import {calculateEncodingAttributes, getTotalWidthOfEncodings, getMaximumHeightOfEncodings} from "./shared.js";
+import {calculateEncodingAttributes, getTotalWidthOfEncodings, getMaximumHeightOfEncodings, getTextHeight} from "./shared.js";
 
 var svgns = "http://www.w3.org/2000/svg";
 
@@ -56,7 +56,7 @@ class SVGRenderer{
 		// Creates the barcode out of the encoded binary
 		var yFrom;
 		if(options.textPosition == "top"){
-			yFrom = options.fontSize + options.textMargin;
+			yFrom = getTextHeight(encoding, options);
 		}
 		else{
 			yFrom = 0;

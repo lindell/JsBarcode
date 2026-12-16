@@ -81,6 +81,19 @@ describe('node-canvas generation', function() {
 });
 
 describe('Text printing', function() {
+  it('should draw the bars inside the canvas when the top value is hidden', function () {
+    var canvas = createCanvas();
+
+    JsBarcode(canvas, "Hello", {
+      displayValue: false, textPosition: "top", height: 16, fontSize: 20, textMargin: 4, margin: 4
+    });
+
+    var context = canvas.getContext("2d");
+    assert.strictEqual(canvas.height, 24);
+    assert.deepStrictEqual(Array.from(context.getImageData(4, 4, 1, 1).data), [0, 0, 0, 255]);
+    assert.deepStrictEqual(Array.from(context.getImageData(4, 19, 1, 1).data), [0, 0, 0, 255]);
+  });
+
   it('should produce different output when displaying value', function () {
     var canvas1 = createCanvas();
     var canvas2 = createCanvas();
