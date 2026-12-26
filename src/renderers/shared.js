@@ -64,17 +64,15 @@ function getMaximumHeightOfEncodings(encodings){
 }
 
 function messureText(string, options, context){
-	var ctx;
-
-	if(context){
-		ctx = context;
+	var ctx = context;
+	if(!ctx && typeof document !== "undefined"){
+		var canvas = document.createElement("canvas");
+		if(typeof canvas.getContext === "function"){
+			ctx = canvas.getContext("2d");
+		}
 	}
-	else if(typeof document !== "undefined"){
-		ctx = document.createElement("canvas").getContext("2d");
-	}
-	else{
-		// If the text cannot be messured we will return 0.
-		// This will make some barcode with big text render incorrectly
+	if(!ctx || typeof ctx.measureText !== "function"){
+		// XML documents can create elements without providing a canvas context.
 		return 0;
 	}
 	ctx.font = options.fontOptions + " " + options.fontSize + "px " + options.font;
