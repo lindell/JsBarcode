@@ -31,7 +31,7 @@ let JsBarcode = function(element, text, options){
 	// Variables that will be pased through the API calls
 	api._renderProperties = getRenderProperties(element);
 	api._encodings = [];
-	api._options = defaults;
+	api._options = merge({}, defaults);
 	api._errorHandler = new ErrorHandler(api);
 
 	// If text is set, use the simple syntax (render the barcode directly)
@@ -63,7 +63,7 @@ function registerBarcode(barcodes, name){
 	API.prototype[name] =
 	API.prototype[name.toUpperCase()] =
 	API.prototype[name.toLowerCase()] =
-		function(text, options){
+		function(text, options = {}){
 			var api = this;
 			return api._errorHandler.wrapBarcodeCall(function(){
 				// Ensure text is options.text

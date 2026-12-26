@@ -10,6 +10,28 @@ describe('Encoders', function() {
 });
 
 describe('node-canvas generation', function() {
+  it('should keep margins on later barcodes independent of chained renders', function () {
+    var before = createCanvas();
+    var after = createCanvas();
+
+    JsBarcode(before, "World", {margin: 0});
+    JsBarcode(createCanvas()).CODE128("Hello", {}).render();
+    JsBarcode(after, "World", {margin: 0});
+
+    assert.equal(after.width, before.width);
+    assert.equal(after.height, before.height);
+  });
+
+  it('should allow chained encoders without per-barcode options', function () {
+    var canvas = createCanvas();
+    var expected = createCanvas();
+
+    JsBarcode(canvas).CODE128("Hello").blank(20).CODE128("World").render();
+    JsBarcode(expected).CODE128("Hello", {}).blank(20).CODE128("World", {}).render();
+
+    assert.equal(canvas.toDataURL(), expected.toDataURL());
+  });
+
   it('should generate normal canvas', function () {
     var canvas = createCanvas();
     JsBarcode(canvas, "Hello");
