@@ -17,4 +17,22 @@ describe('SVG', function() {
     var xml = xmlSerializer.serializeToString(svgNode);
     assert(xml.length > 200);
   });
+
+  [
+    ['codabar', 'A01234567890A'],
+    ['PHARMACODE', '1234'],
+    ['CODE93FullASCII', 'ABab12']
+  ].forEach(function ([format, value]) {
+    it('should render ' + format + ' from SVG attributes like the direct API', function () {
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('jsbarcode-format', format);
+      svg.setAttribute('jsbarcode-value', value);
+      var expected = svg.cloneNode(false);
+
+      JsBarcode(expected, value, {format: format, xmlDocument: document});
+      JsBarcode(svg).options({xmlDocument: document}).init();
+
+      assert.strictEqual(xmlSerializer.serializeToString(svg), xmlSerializer.serializeToString(expected));
+    });
+  });
 });

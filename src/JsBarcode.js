@@ -54,8 +54,10 @@ JsBarcode.getModule = function(name){
 };
 
 // Register all barcodes
+const encodersByFormat = Object.create(null);
 for(var name in barcodes){
 	if(barcodes.hasOwnProperty(name)){ // Security check if the propery is a prototype property
+		encodersByFormat[name.toUpperCase()] = barcodes[name];
 		registerBarcode(barcodes, name);
 	}
 }
@@ -145,7 +147,7 @@ API.prototype.init = function(){
 	}
 
 	var renderProperty;
-	for(let i in this._renderProperties){
+	for(let i = 0; i < this._renderProperties.length; i++){
 		renderProperty = this._renderProperties[i];
 		var options = merge(this._options, renderProperty.options);
 
@@ -155,7 +157,7 @@ API.prototype.init = function(){
 
 		this._errorHandler.wrapBarcodeCall(function(){
 			var text = options.value;
-			var Encoder = barcodes[options.format.toUpperCase()];
+			var Encoder = encodersByFormat[options.format.toUpperCase()];
 			var encoded = encode(text, Encoder, options);
 
 			render(renderProperty, encoded, options);
